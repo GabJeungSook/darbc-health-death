@@ -847,7 +847,7 @@ class Masterlist extends Component implements Tables\Contracts\HasTable
             TextColumn::make('hospitals.name')
                 ->label('HOSPITAL NAME')
                 ->formatStateUsing(function ($record) {
-                    return strtoupper($record->hospitals->name);
+                    return strtoupper($record->hospitals == null ? 'n/a' : $record->hospitals->name);
                 })
                 ->searchable()
                 ->sortable(),
